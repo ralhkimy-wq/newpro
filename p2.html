@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>بطاقتي التعريفية | تصميم عصري</title>
+    <!-- Google Fonts: خط حديث وجميل -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (أيقونات مجانية) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #1e2b3c 0%, #0f1a24 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            color: #eee;
+        }
+
+        /* خلفية متحركة خفيفة (دوائر ضبابية) */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 255, 255, 0.15);
+            border-radius: 50%;
+            top: 10%;
+            left: -100px;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 100, 150, 0.1);
+            border-radius: 50%;
+            bottom: 0;
+            right: -150px;
+            filter: blur(100px);
+            z-index: 0;
+        }
+
+        /* الحاوية الرئيسية */
+        .card {
+            background: rgba(18, 28, 35, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 2rem 2rem 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* الصورة الرمزية مع تأثير دوران طفيف */
+        .avatar {
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(145deg, #2d9cdb, #1b6b8f);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 65px;
+            color: white;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+            transition: 0.3s;
+            border: 3px solid rgba(255, 248, 205, 0.7);
+        }
+
+        .avatar i {
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.3));
+        }
+
+        .avatar:hover {
+            transform: scale(1.02) rotate(2deg);
+            background: linear-gradient(145deg, #34b0f0, #2080a8);
+        }
+
+        .name {
+            font-size: 2.1rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(120deg, #fff, #c0e0ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            background: rgba(255, 215, 150, 0.25);
+            display: inline-block;
+            padding: 5px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 20px;
+            color: #ffe2b5;
+            border: 1px solid rgba(255, 200, 120, 0.5);
+        }
+
+        .bio {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 20px 0 25px;
+            color: #ddd;
+            font-weight: 500;
+            padding: 0 8px;
+        }
+
+        /* قسم الروابط الاجتماعية */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            background: rgba(30, 40, 50, 0.8);
+            width: 52px;
+            height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            font-size: 28px;
+            color: #eef4ff;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(4px);
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px);
+            background: #2c7da0;
+            color: white;
+            border-color: #8dd0ff;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+        }
+
+        /* معلومات الاتصال الإضافية */
+        .contact-info {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 32px;
+            padding: 15px 20px;
+            margin: 20px 0 10px;
+            text-align: right;
+            backdrop-filter: blur(4px);
+            font-size: 0.9rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            direction: ltr;
+            justify-content: flex-end;
+        }
+
+        .contact-item i {
+            width: 32px;
+            font-size: 1.2rem;
+            color: #7bc9ff;
+            text-align: center;
+        }
+
+        .contact-item span {
+            color: #f0f0f0;
+            font-weight: 500;
+        }
+
+        /* زر تحميل السيرة الذاتية */
+        .btn-cv {
+            background: linear-gradient(95deg, #ffb347, #ff8c1a);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #1f2a2e;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 80%;
+            margin-top: 10px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-cv i {
+            font-size: 1.2rem;
+        }
+
+        .btn-cv:hover {
+            background: linear-gradient(95deg, #ffa031, #ff7a00);
+            transform: scale(0.97);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        footer {
+            font-size: 0.7rem;
+            margin-top: 25px;
+            opacity: 0.6;
+            color: #bdd4e2;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 1.5rem;
+            }
+            .name {
+                font-size: 1.8rem;
+            }
+            .social-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <!-- الأفاتار (أيقونة شخص) -->
+    <div class="avatar">
+        <i class="fas fa-user-astronaut"></i>
+    </div>
+
+    <!-- الاسم والمسمى -->
+    <h1 class="name">هدى المصري المصري</h1>
+    <div class="title">
+        <i class="fas fa-code"></i>  مطوّرة واجهات أمامية  <i class="fas fa-laptop-code"></i>
+    </div>
+
+    <!-- نبذة تعريفية -->
+    <div class="bio">
+        👩‍💻 شغوفة ببناء تجارب ويب سلسة وجذابة. أحوّل الأفكار إلى أكواد أنيقة وتفاعلية.
+        أسعى دائمًا للتعلم ومشاركة المعرفة مع المجتمع التقني.
+    </div>
+
+    <!-- روابط وسائل التواصل -->
+    <div class="social-links">
+        <a href="#" class="social-icon" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-icon" aria-label="لينكد إن"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-icon" aria-label="جيت هاب"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-icon" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+    </div>
+
+    <!-- معلومات الاتصال -->
+    <div class="contact-info">
+        <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>lian.almasri@example.com</span>
+        </div>
+        <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <span>+966 5X XXX XXXX</span>
+        </div>
+        <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>الرياض، المملكة العربية السعودية</span>
+        </div>
+    </div>
+
+    <!-- زر مع تأثير -->
+    <button class="btn-cv" id="downloadCV">
+        <i class="fas fa-download"></i>  تحميل السيرة الذاتية
+    </button>
+
+    <footer>
+        <i class="far fa-copyright"></i> 2026 ليان المصري — جميع الحقوق محفوظة
+    </footer>
+</div>
+
+<!-- تفاعل بسيط لزر تحميل السيرة الذاتية (رسالة توضيحية) -->
+<script>
+    const btn = document.getElementById('downloadCV');
+    if(btn) {
+        btn.addEventListener('click', function() {
+            // يمكن تعديل الرابط لملف PDF حقيقي في المستقبل
+            alert('📄 شكراً لاهتمامك! سيتم توفير رابط تحميل السيرة الذاتية قريباً.\nيمكنك التواصل معي عبر البريد الإلكتروني.');
+            // لمحاكاة التنزيل الفعلي يمكن فتح رابط ملف:
+            // window.open('assets/cv-sample.pdf', '_blank');
+        });
+    }
+
+    // إضافة تأثير تحية خفيفة في وحدة التحكم (console)
+    console.log("مرحباً! تم تصميم هذه البطاقة باستخدام HTML, CSS, وجافا سكريبت.");
+</script>
+</body>
+</html>
